@@ -13,10 +13,15 @@ create sequence price_seq start with 1 increment by 1 cache 1000;
 create sequence date_seq start with 1 increment by 1 cache 1000;
 create sequence instrument_seq start with 1 increment by 1;
 
--- create tables
 create table date_dim (
-   date_key    integer,
-   time_stamp  date not null,
+   date_key      integer,
+   time_stamp    date not null,
+   cal_date      date not null,
+   hour_of_day   number(2) not null,
+   day_of_week   varchar2(9) not null,
+   month_num     number(2) not null,
+   quarter_num   number(1) not null,
+   year_num      number(4) not null,
    constraint date_dim_pk primary key ( date_key ),
    constraint date_dim_stamp_uk unique ( time_stamp )
 );
@@ -32,8 +37,8 @@ create table instrument_dim (
 
 create table price_fact (
    price_key    integer,
-   date_key     integer not null,
    instrument_key    integer not null,
+   date_key     integer not null,
    open_price   number,
    high_price   number,
    low_price    number,
@@ -44,6 +49,6 @@ create table price_fact (
       references date_dim,
    constraint price_fact_instrument_fk foreign key ( instrument_key )
       references instrument_dim,
-   constraint price_fact_date_instrument_uk unique ( date_key, instrument_key )
+   constraint price_fact_instrument_date_uk unique ( instrument_key, date_key )
 );
 
