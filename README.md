@@ -40,7 +40,7 @@ tbd
 4. Run StarSchemaINSERT.sql
 5. Run load_instrument_fact.ktr in Pentaho
 
-### Installing Oracle APEX on the course VM (Claude Summary)
+### Installing Oracle APEX on the course VM
 
 > Only one VM needs APEX: whichever will host the final demo.
 > Requires sudo on the VM. Tested on Oracle Database 19c (19.3, non-CDB `ORCL`).
